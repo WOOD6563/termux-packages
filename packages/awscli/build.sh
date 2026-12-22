@@ -3,14 +3,14 @@ TERMUX_PKG_DESCRIPTION="Universal Command Line Interface for Amazon Web Services
 TERMUX_PKG_LICENSE="Apache-2.0"
 TERMUX_PKG_LICENSE_FILE="LICENSE.txt, exe/assets/THIRD_PARTY_LICENSES"
 TERMUX_PKG_MAINTAINER="@termux"
-TERMUX_PKG_VERSION="2.43.6"
+TERMUX_PKG_VERSION="2.44.6"
 TERMUX_PKG_SRCURL="https://github.com/aws/aws-cli/archive/refs/tags/$TERMUX_PKG_VERSION.tar.gz"
-TERMUX_PKG_SHA256=21e84001c8432cdfa0a854349b38eb26ee96645ae25704cad252265b13c20bfd
+TERMUX_PKG_SHA256=2674fef859e9178fa5ed7d46c2610072414740b76e4d779669219330912e6e23
 TERMUX_PKG_AUTO_UPDATE=true
 TERMUX_PKG_UPDATE_VERSION_REGEXP="\d+.\d+.\d+"
 TERMUX_PKG_DEPENDS="libandroid-posix-semaphore, libandroid-support, mandoc"
 TERMUX_PKG_SUGGESTS="groff"
-TERMUX_PKG_BUILD_DEPENDS="aosp-libs, python-pip, cmake, ldd"
+TERMUX_PKG_BUILD_DEPENDS="aosp-libs, python-pip, cmake, ldd, uv"
 TERMUX_PKG_EXTRA_CONFIGURE_ARGS="
 --with-install-type=portable-exe
 --with-download-deps
@@ -94,11 +94,14 @@ termux_step_configure() {
 }
 
 termux_step_post_configure() {
+	mkdir -p "$TERMUX_PKG_TMPDIR/uv-shim/uv"
+	printf 'import os, sys\nos.execv("%s/bin/uv", ["uv"] + sys.argv[1:])\n' \
+		"$TERMUX_PREFIX" > "$TERMUX_PKG_TMPDIR/uv-shim/uv/__main__.py"
+
 	cat <<-EOF >"$TERMUX_PKG_TMPDIR"/post_config.sh
 		python3 -m venv $TERMUX_PKG_TMPDIR/venv
 		source $TERMUX_PKG_TMPDIR/venv/bin/activate
-		pip3 install pip-tools
-		python3 $TERMUX_PKG_SRCDIR/scripts/regenerate-lock-files
+		PYTHONPATH=$TERMUX_PKG_TMPDIR/uv-shim python3 $TERMUX_PKG_SRCDIR/scripts/regenerate-lock-files
 		deactivate
 	EOF
 

@@ -1,10 +1,11 @@
-TERMUX_PKG_HOMEPAGE=https://github.com/microsoft/inshellisense
+TERMUX_PKG_HOMEPAGE="https://github.com/microsoft/inshellisense"
 TERMUX_PKG_DESCRIPTION="IDE style command line auto complete"
+TERMUX_PKG_REPOLOGY_METADATA_CATEGORY="Shell"
 TERMUX_PKG_LICENSE="MIT"
 TERMUX_PKG_MAINTAINER="Gouranga Das Samrat <gouranga.das.khulna@gmail.com>"
-TERMUX_PKG_VERSION="0.1.1"
+TERMUX_PKG_VERSION="0.1.3"
 TERMUX_PKG_SRCURL="https://github.com/microsoft/inshellisense/archive/refs/tags/${TERMUX_PKG_VERSION}.tar.gz"
-TERMUX_PKG_SHA256=a65a72036f86a75afc05a9fb14c0fd132deef4ec5de7b5e359534b0931ef5b84
+TERMUX_PKG_SHA256=f16a794b2165e26b54e5223c9e7e87d5b65a87fb0c32be88b7b332429479d63a
 TERMUX_PKG_AUTO_UPDATE=true
 TERMUX_PKG_DEPENDS="nodejs | nodejs-lts"
 TERMUX_PKG_BUILD_IN_SRC=true
